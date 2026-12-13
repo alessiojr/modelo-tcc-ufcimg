@@ -1,7 +1,18 @@
 % ==========================================================
-% REFERÊNCIAS BIBLIOGRÁFICAS (formato BibTeX / abntex2cite)
+% REFERÊNCIAS BIBLIOGRÁFICAS (formato BibTeX / abntex2-alf)
+% ==========================================================
+% Dicas rápidas ABNT (abntex2cite):
+% - No texto: \citeonline{chave} -> "Silva e Oliveira (2024)"
+%             \cite{chave}       -> "(SILVA; OLIVEIRA, 2024)"
+% - Para URLs e GitHub, preencha sempre "url" e "urlaccessdate".
+% - Para títulos com siglas (ex.: ABNT, API, GitHub), proteja com {chaves}.
+%
+% --- NOTAS TEMPORÁRIAS DE BIBLIOGRAFIA ---
+% [ ] Adicionar artigo base da revisão sistemática
+% [ ] Conferir ano e página de todas as citações antes da entrega final
 % ==========================================================
 
+% 1. Norma Técnica (@manual)
 @manual{abnt14724,
   organization = {Associação Brasileira de Normas Técnicas},
   title        = {{NBR 14724}: informação e documentação --- trabalhos acadêmicos --- apresentação},
@@ -10,6 +21,7 @@
   pages        = {11}
 }
 
+% 2. Livro (@book)
 @book{knuth1984texbook,
   author    = {Donald E. Knuth},
   title     = {The {\TeX}book},
@@ -18,6 +30,7 @@
   year      = {1984}
 }
 
+% 3. Artigo de Periódico (@article)
 @article{silva2024exemplo,
   author  = {João Silva and Maria Oliveira},
   title   = {Boas práticas em arquiteturas modulares de software},
@@ -26,4 +39,44 @@
   volume  = {16},
   number  = {2},
   pages   = {45--60}
+}
+
+% 4. Artigo em Evento / Conferência (@inproceedings)
+@inproceedings{souza2025conferencia,
+  author    = {Carlos Souza and Ana Pereira},
+  title     = {Avaliação empírica de pipelines automatizados em engenharia de software},
+  booktitle = {Anais do Simpósio Brasileiro de Engenharia de Software (SBES)},
+  year      = {2025},
+  address   = {Porto Alegre},
+  publisher = {SBC},
+  pages     = {112--121}
+}
+
+% 5. TCC / Dissertação / Tese (@mastersthesis ou @monography)
+@mastersthesis{costa2024dissertacao,
+  author  = {Mariana Costa},
+  title   = {Métodos de aprendizado de máquina aplicados à análise de dados educacionais},
+  school  = {Universidade Federal de Minas Gerais},
+  address = {Belo Horizonte},
+  year    = {2024},
+  type    = {Dissertação (Mestrado em Ciência da Computação)}
+}
+
+% 6. Site / Documentação Online (@misc com URL e data de acesso)
+@misc{overleaf2025docs,
+  author        = {{Overleaf}},
+  title         = {Documentation: {Learn} {\LaTeX} in 30 minutes},
+  year          = {2025},
+  url           = {https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes},
+  urlaccessdate = {13 dez. 2026}
+}
+
+% 7. Repositório GitHub / Software (@misc com URL e nota)
+@misc{alessiojr2026modelotcc,
+  author        = {Aléssio Miranda Júnior},
+  title         = {{modelo-tcc-ufcimg}: Modelo {\LaTeX} ({abnTeX2}) para {TCC} da {UFCIMG} Campus Timóteo},
+  year          = {2026},
+  url           = {https://github.com/alessiojr/modelo-tcc-ufcimg},
+  urlaccessdate = {13 dez. 2026},
+  note          = {Repositório GitHub}
 }
