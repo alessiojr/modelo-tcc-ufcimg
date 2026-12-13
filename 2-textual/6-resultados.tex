@@ -6,7 +6,18 @@ Apresente os resultados obtidos nos experimentos ou estudos de caso, acompanhado
 
 \section{Resultados Quantitativos}
 
-Apresente tabelas, gráficos e métricas obtidas, discutindo o comportamento observado e eventuais desvios padrão ou intervalos de confiança.
+Apresente tabelas, gráficos e métricas obtidas, discutindo o comportamento observado e eventuais desvios padrão ou intervalos de confiança. A Tabela~\ref{tab:resultados-exemplo} ilustra como reportar métricas comparativas entre o \textit{baseline} e a solução proposta.
+
+\begin{TccTable}[htbp]{Exemplo de resultados comparativos por abordagem}{tab:resultados-exemplo}{Fonte: O autor (2026).}
+  \begin{tabularx}{\linewidth}{Y C{2.2cm} C{2.2cm} C{2.2cm}}
+    \toprule
+    \textbf{Abordagem} & \textbf{Precisão} & \textbf{Revocação} & \textbf{F1-Score} \\
+    \midrule
+    \textit{Baseline} (referência) & 0,78 & 0,74 & 0,76 \\
+    \textbf{Solução proposta} & \textbf{0,89} & \textbf{0,86} & \textbf{0,87} \\
+    \bottomrule
+  \end{tabularx}
+\end{TccTable}
 
 \section{Discussão e Limitações}
 
