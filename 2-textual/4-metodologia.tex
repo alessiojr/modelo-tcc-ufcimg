@@ -21,3 +21,13 @@ Apresente a visão inicial da arquitetura ou fluxo de trabalho previsto, especif
 \section{Protocolo de Validação e Métricas}
 
 Explique como a solução será testada e avaliada no TCC 2: quais conjuntos de dados ou cenários de teste serão usados, qual será a linha de base (\textit{baseline}) de comparação e quais métricas objetivas definirão o sucesso do trabalho.
+
+A Listagem~\ref{lst:protocolo-validacao} ilustra o uso do ambiente \texttt{TccListing} para trechos de código-fonte (com geração automática na Lista de Listagens).
+
+\begin{TccListing}[language=Python]{Exemplo de rotina de avaliação experimental em Python}{lst:protocolo-validacao}
+def avaliar_modelo(y_real: list[int], y_pred: list[int]) -> dict[str, float]:
+    """Calcula acurácia e métricas básicas do protocolo experimental."""
+    acertos = sum(1 for r, p in zip(y_real, y_pred) if r == p)
+    acuracia = acertos / len(y_real) if y_real else 0.0
+    return {"acuracia": round(acuracia, 4)}
+\end{TccListing}
