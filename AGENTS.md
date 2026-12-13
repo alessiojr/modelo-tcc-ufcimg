@@ -20,6 +20,7 @@ Instruções gerais para agentes de IA que auxiliam na escrita, revisão, compil
 ├── 2-textual/                # Capítulos (1-introducao.tex ... 7-conclusao.tex + cronograma.tex)
 ├── 3-pos-textual/            # Apêndices e anexos
 ├── 4-reunioes/               # Caderno de atas de orientação e devolutivas por data
+├── exemplos/                 # PDFs de demonstração (TCC 1, TCC 2, Versão Final, Ata e Reuniões)
 ├── figuras/                  # Imagens do trabalho (.png, .jpg, .pdf)
 └── out/                      # PDFs gerados e arquivos auxiliares (.aux, .log, .bbl)
 ```

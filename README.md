@@ -31,6 +31,8 @@ modelo-tcc-ufcimg/
 ├── 1-pre-textual/            # Ficha catalográfica, aprovação, resumo, abstract, siglas...
 ├── 2-textual/                # Capítulos (1-introducao.tex ... 7-conclusao.tex)
 ├── 3-pos-textual/            # Apêndices e anexos
+├── 4-reunioes/               # Atas de reunião e devolutivas
+├── exemplos/                 # PDFs de demonstração (TCC 1, TCC 2, Final, Ata e Reuniões)
 └── figuras/                  # Imagens do trabalho (.png, .jpg, .pdf)
 ```
 
