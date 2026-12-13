@@ -1,0 +1,55 @@
+% ==========================================================
+% METADADOS E CONFIGURAÇÃO DO TRABALHO (edite apenas este arquivo)
+% ==========================================================
+
+% 1) Escolha o modo do trabalho (descomente apenas UM):
+%    \usarModoTCCum    -> TCC 1 (Proposta): inclui Cronograma; sem folha de aprovação nem ficha catalográfica
+%    \usarModoTCCdois  -> TCC 2 (Banca): monografia completa para avaliação; sem folha de aprovação nem ficha catalográfica
+%    \usarModoFinal    -> Versão Final (Biblioteca): inclui Ficha Catalográfica e Folha de Aprovação; oculta notas de revisão
+\usarModoTCCdois
+
+% 2) Opcional (apenas para TCC 1): descomente para incluir a Ata de TCC 1 no PDF da proposta
+% \incluirAtaTCCum
+
+% ----------------------------------------------------------
+% Dados principais
+% ----------------------------------------------------------
+\titulo{Título do Trabalho de Conclusão de Curso}
+\autor{Nome Completo do(a) Estudante}
+\local{Timóteo}
+\data{2026}
+
+% Orientação, banca e coordenação (campos opcionais: deixe {} para omitir)
+\orientador{Prof.(a) Dr.(a) Nome do(a) Orientador(a)}
+\coorientador{} % Ex.: \coorientador{Prof.(a) Dr.(a) Nome do(a) Coorientador(a)}
+
+\bancaum{Prof.(a) Me./Dr.(a) Nome do(a) Membro 1}{DECOMTM -- UFCIMG}
+\bancadois{Prof.(a) Me./Dr.(a) Nome do(a) Membro 2}{DECOMTM -- UFCIMG}
+
+% Coordenador(a) do curso (opcional; exibido apenas na Ata de TCC 1; deixe {} para omitir)
+\coordenador{Prof.(a) Me./Dr.(a) Nome do(a) Coordenador(a)}
+
+% Dados específicos da Ata de Defesa de TCC 1 (usados em 1-pre-textual/ata-tcc1.tex)
+\localdataata{Timóteo-MG, 01 de dezembro de 2026.}
+\dataata{01 dias do mês de dezembro de 2026, às 16h35}
+\resultadoata{pela APROVAÇÃO}
+
+\instituicao{%
+  Universidade Federal de Ciência e Inovação de Minas Gerais
+  \par
+  Campus Timóteo
+  \par
+  Graduação em Engenharia de Computação
+}
+
+% Preâmbulo automático conforme o modo escolhido
+\ifmodotccum
+  \tipotrabalho{Proposta de Trabalho de Conclusão de Curso}
+  \preambulo{Proposta de pesquisa apresentada à Coordenação de Engenharia de Computação do Campus Timóteo da Universidade Federal de Ciência e Inovação de Minas Gerais como requisito parcial para a disciplina de Trabalho de Conclusão de Curso I.}
+\else
+  \tipotrabalho{Trabalho de conclusão de curso (Graduação)}
+  \preambulo{Monografia apresentada à Coordenação de Engenharia de Computação do Campus Timóteo da Universidade Federal de Ciência e Inovação de Minas Gerais para obtenção do grau de Bacharel em Engenharia de Computação.}
+\fi
+
+% Palavras-chave para metadados do PDF
+\newcommand{\palavraschavepdf}{UFCIMG, Engenharia de Computação, Trabalho de Conclusão de Curso, ABNT, abnTeX2}

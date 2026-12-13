@@ -1,0 +1,231 @@
+% ------------------------------------------------------------------------
+% abnTeX2: Modelo de Trabalho Acadêmico — UFCIMG Campus Timóteo (v2)
+% Em conformidade com a ABNT NBR 14724
+% ------------------------------------------------------------------------
+
+\documentclass[
+	% -- opções da classe memoir --
+	11pt,				% tamanho da fonte
+	openright,			% capítulos começam em pág ímpar (insere página vazia caso preciso)
+	oneside,			% twoside para impressão em verso e anverso; oneside para versão digital
+	a4paper,			% tamanho do papel
+	% -- opções da classe abntex2 --
+	%chapter=TITLE,		% títulos de capítulos convertidos em letras maiúsculas
+	%section=TITLE,		% títulos de seções convertidos em letras maiúsculas
+	% -- opções do pacote babel --
+	english,			% idioma adicional para hifenização (Abstract)
+	brazil,				% idioma principal do documento
+]{abntex2}
+
+% ---
+% Pacotes fundamentais
+% ---
+\usepackage{cmap}				% Mapear caracteres especiais no PDF
+\usepackage{lmodern}			% Usa a fonte Latin Modern
+\usepackage[T1]{fontenc}		% Seleção de códigos de fonte
+\usepackage[utf8]{inputenc}		% Codificação UTF-8
+\usepackage{lastpage}			% Usado pela Ficha catalográfica
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção
+\usepackage{color}				% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos
+\PassOptionsToPackage{normalem}{ulem}
+\usepackage{ulem}
+\usepackage{multicol}
+\usepackage{caption}
+
+% Fonte padrão sem serifa (Helvetica / Arial) conforme padrão do modelo CEFET
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Customização institucional e estilos consolidados (tabelas, figuras, códigos, equações)
+\usepackage{pacotes/abntex2-ufcimg-timoteo}
+\usepackage{pacotes/ufcimg-estilos}
+
+% ---
+% Pacotes de citações (ABNT)
+% ---
+\usepackage[brazilian,hyperpageref]{backref}
+\usepackage[alf,abnt-thesis-year=both]{abntex2cite}
+
+% Configurações do pacote backref
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+\renewcommand{\backref}{}
+\renewcommand*{\backrefalt}[4]{%
+	\ifcase #1 %
+		Nenhuma citação no texto.%
+	\or
+		Citado na página #2.%
+	\else
+		Citado nas páginas #2.%
+	\fi
+}
+
+% ---
+% Metadados do trabalho (centralizados em dados.tex)
+% ---
+\input{dados}
+
+% ---
+% Aparência e metadados do PDF final
+% ---
+\makeatletter
+\hypersetup{
+	pdftitle={\@title},
+	pdfauthor={\@author},
+	pdfsubject={\imprimirpreambulo},
+	pdfcreator={LaTeX with abnTeX2 (UFCIMG Timoteo v2)},
+	pdfkeywords={\palavraschavepdf},
+	colorlinks=true,
+	linkcolor=black,
+	citecolor=black,
+	filecolor=black,
+	urlcolor=black,
+	bookmarksdepth=4
+}
+\makeatother
+
+% ---
+% Espaçamentos entre linhas e parágrafos
+% ---
+\setlength{\parindent}{1.3cm}
+\setlength{\parskip}{0.2cm}
+
+% Compila o índice remissivo (se utilizado)
+\makeindex
+
+% ==========================================================
+% INÍCIO DO DOCUMENTO
+% ==========================================================
+\begin{document}
+
+\frenchspacing
+
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+\pretextual
+
+\imprimircapa
+\imprimirfolhaderosto*
+
+% Ficha catalográfica (fornecida pela biblioteca após a defesa)
+\input{1-pre-textual/ficha-catalografica}
+
+% Errata (opcional)
+% \input{1-pre-textual/errata}
+
+% Folha de aprovação / apresentação (configurada automaticamente em dados.tex)
+\input{1-pre-textual/folha-aprovacao}
+
+% Ata de TCC 1 (opcional, ativada com \incluirAtaTCCum em dados.tex)
+\ifincluiataum
+  \IfFileExists{1-pre-textual/ata-tcc1.pdf}{%
+    \includepdf{1-pre-textual/ata-tcc1.pdf}%
+  }{%
+    \clearpage
+    \thispagestyle{empty}
+    \input{1-pre-textual/ata-tcc1-conteudo}
+    \cleardoublepage
+  }%
+\fi
+
+% Elementos opcionais (exibidos por padrão no TCC 2)
+\ifmodotccum\else
+  \input{1-pre-textual/dedicatoria}
+  \input{1-pre-textual/agradecimentos}
+  \input{1-pre-textual/epigrafe}
+\fi
+
+% Declaração de uso de Inteligência Artificial (presente em todas as versões)
+\input{1-pre-textual/termo-ia}
+
+% Resumos obrigatórios
+\input{1-pre-textual/resumo}
+\input{1-pre-textual/abstract}
+
+% Listas automáticas
+\renewcommand*{\insertchapterspace}{}
+
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+\pdfbookmark[0]{\lstlistlistingname}{lol}
+\listoflistings*
+\cleardoublepage
+
+% Lista de siglas (opcional, mas recomendada)
+\input{1-pre-textual/siglas}
+
+% Lista de símbolos (opcional)
+% \input{1-pre-textual/simbolos}
+
+% Sumário obrigatório
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\textual
+
+\chapter[Introdução]{Introdução}
+\label{cap:introducao}
+\input{2-textual/1-introducao}
+
+\chapter{Referencial Teórico}
+\label{cap:referencial}
+\input{2-textual/2-referencial-teorico}
+
+\chapter{Trabalhos Relacionados}
+\label{cap:trabalhos}
+\input{2-textual/3-trabalhos-relacionados}
+
+\chapter{Metodologia}
+\label{cap:metodologia}
+\input{2-textual/4-metodologia}
+
+\ifmodotccum
+  % Em TCC 1 (Proposta): inclui o Cronograma e encerra a parte textual
+  \bookmarksetup{startatroot}
+  \chapter{Cronograma}
+  \label{cap:cronograma}
+  \input{2-textual/cronograma}
+\else
+  % Em TCC 2 (Monografia): inclui Desenvolvimento, Resultados e Conclusão
+  \chapter{Desenvolvimento}
+  \label{cap:desenvolvimento}
+  \input{2-textual/5-desenvolvimento}
+
+  \chapter{Resultados e Discussão}
+  \label{cap:resultados}
+  \input{2-textual/6-resultados}
+
+  \bookmarksetup{startatroot}
+  \chapter[Conclusão]{Conclusão}
+  \label{cap:conclusao}
+  \input{2-textual/7-conclusao}
+\fi
+
+% ----------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------
+\postextual
+
+\bibliography{referencias}
+
+% Apêndices (opcional — materiais elaborados pelo autor)
+\input{3-pos-textual/apendices}
+
+% Anexos (opcional — documentos de terceiros)
+\input{3-pos-textual/anexos}
+
+% Índice remissivo (opcional)
+% \printindex
+
+\end{document}

@@ -1,0 +1,95 @@
+%%
+%% Estilo para Atas de Reunião de Orientação e Devolutivas (4-reunioes)
+%% UFCIMG Campus Timóteo (v2)
+%%
+
+\ProvidesPackage{ufcimg-reunioes}[2026/12/13 Estilo de atas de reuniao de orientacao]
+
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{tabularx}
+\RequirePackage{booktabs}
+\RequirePackage{tcolorbox}
+
+% Cores institucionais / neutras para destaque das devolutivas
+\definecolor{cefetAzul}{RGB}{0, 66, 128}
+\definecolor{cefetCinza}{RGB}{245, 247, 250}
+\definecolor{cefetBorda}{RGB}{200, 210, 222}
+
+% ----------------------------------------------------------
+% Ambiente principal: ataReuniao
+% Uso:
+%   \begin{ataReuniao}{13/12/2026}{Alinhamento Inicial}{Orientador e Discente}
+%     ...
+%   \end{ataReuniao}
+% ----------------------------------------------------------
+\newenvironment{ataReuniao}[3]{%
+  \clearpage
+  \section*{Ata de Reunião --- #1: #2}%
+  \addcontentsline{toc}{section}{#1 --- #2}%
+  \begin{tcolorbox}[
+    colback=cefetCinza,
+    colframe=cefetBorda,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=8pt,
+    right=8pt,
+    top=6pt,
+    bottom=6pt
+  ]
+  \small
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \textbf{Data:} & #1 \\
+    \textbf{Assunto:} & #2 \\
+    \textbf{Participantes:} & #3 \\
+    \ifdefined\imprimirautor
+      \textbf{Discente:} & \imprimirautor \\
+    \fi
+    \ifdefined\imprimirorientador
+      \textbf{Orientador(a):} & \imprimirorientador \\
+    \fi
+  \end{tabularx}
+  \end{tcolorbox}
+  \vspace{0.4em}
+}{%
+  \vspace{0.8em}
+  \noindent\textcolor{cefetBorda}{\rule{\linewidth}{0.4pt}}
+}
+
+% ----------------------------------------------------------
+% Bloco de Devolutiva do Orientador
+% ----------------------------------------------------------
+\newenvironment{devolutiva}[1][Devolutiva da Orientação]{%
+  \begin{tcolorbox}[
+    colback=white,
+    colframe=cefetAzul,
+    leftrule=3pt,
+    rightrule=0.4pt,
+    toprule=0.4pt,
+    bottomrule=0.4pt,
+    arc=1pt,
+    title={\textbf{\small #1}},
+    coltitle=white,
+    colbacktitle=cefetAzul
+  ]
+}{%
+  \end{tcolorbox}
+}
+
+% ----------------------------------------------------------
+% Lista de Próximos Passos / Tarefas
+% Uso:
+%   \begin{proximosPassos}
+%     \tarefa{Discente}{20/12/2026}{Entregar revisão do Capítulo 1.}
+%   \end{proximosPassos}
+% ----------------------------------------------------------
+\newenvironment{proximosPassos}{%
+  \subsection*{Próximos Passos e Encaminhamentos}
+  \begin{enumerate}[label=\textbf{Tarefa \arabic*:}, leftmargin=*]
+}{%
+  \end{enumerate}
+}
+
+\newcommand{\tarefa}[3]{%
+  \item \textbf{[#1 -- Prazo: #2]} #3
+}

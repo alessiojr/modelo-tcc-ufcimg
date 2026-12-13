@@ -1,0 +1,177 @@
+%%
+%% Estilos e componentes padronizados ABNT para TCCs da UFCIMG Timóteo (v2)
+%% Consolida boas práticas de figuras, tabelas, listagens e equações.
+%%
+
+\ProvidesPackage{ufcimg-estilos}[2026/12/13 Componentes e estilos ABNT para TCC]
+
+% --- Pacotes utilitários ---
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{float}
+\RequirePackage{placeins}
+\RequirePackage{enumitem}
+\RequirePackage{pdfpages}
+\RequirePackage{tikz}
+\RequirePackage{listings}
+\RequirePackage{comment}
+\RequirePackage{needspace}
+
+% Caminho padrão para imagens
+\graphicspath{{figuras/}{./}}
+
+% ----------------------------------------------------------
+% 1. Figuras (TccFigure)
+% Uso:
+%   \begin{TccFigure}[htbp]{Título da figura}{fig:rotulo}{Fonte: O autor (2026).}
+%     \includegraphics[width=0.8\linewidth]{exemplo.png}
+%   \end{TccFigure}
+% ----------------------------------------------------------
+\newcommand{\TccFigureCurrentFonte}{}
+\newenvironment{TccFigure}[4][htbp]{%
+  \begin{figure}[#1]%
+  \renewcommand{\TccFigureCurrentFonte}{#4}%
+  \centering
+  \let\TccFigureSavedRefstepcounter\refstepcounter
+  \ifcsname H@refstepcounter\endcsname
+    \expandafter\let\expandafter\refstepcounter\csname H@refstepcounter\endcsname
+  \fi
+  \caption{#2}\label{#3}%
+  \let\refstepcounter\TccFigureSavedRefstepcounter
+  \vspace{0.35em}%
+}{%
+  \par\vspace{0.25em}%
+  \fonte{\TccFigureCurrentFonte}%
+  \end{figure}%
+}
+
+% ----------------------------------------------------------
+% 2. Tabelas ABNT (TccTable e TccLongTable)
+% Uso:
+%   \begin{TccTable}[htbp]{Título da tabela}{tab:rotulo}{Fonte: O autor (2026).}
+%     \begin{tabularx}{\linewidth}{l Y r}
+%       \toprule
+%       ...
+%       \bottomrule
+%     \end{tabularx}
+%   \end{TccTable}
+% ----------------------------------------------------------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+
+\newcommand{\TccCode}[1]{{\scriptsize\ttfamily #1}}
+\newcommand{\TccTableCurrentFonte}{}
+\newcommand{\TccTableStyle}{%
+  \linespread{1.0}\selectfont
+  \setlength{\tabcolsep}{5pt}%
+  \renewcommand{\arraystretch}{1.18}%
+  \setlength{\extrarowheight}{1pt}%
+  \setlength{\heavyrulewidth}{0.75pt}%
+  \setlength{\lightrulewidth}{0.45pt}%
+  \footnotesize
+  \setlength{\aboverulesep}{0.55ex}%
+  \setlength{\belowrulesep}{0.65ex}%
+  \ignorespaces
+}
+
+\newenvironment{TccTable}[4][htbp]{%
+  \begin{table}[#1]%
+  \renewcommand{\TccTableCurrentFonte}{#4}%
+  \centering
+  \let\TccTableSavedRefstepcounter\refstepcounter
+  \ifcsname H@refstepcounter\endcsname
+    \expandafter\let\expandafter\refstepcounter\csname H@refstepcounter\endcsname
+  \fi
+  \caption{#2}\label{#3}%
+  \let\refstepcounter\TccTableSavedRefstepcounter
+  \vspace{0.25em}\TccTableStyle
+}{%
+  \par\vspace{0.25em}%
+  \fonte{\TccTableCurrentFonte}%
+  \end{table}%
+}
+
+\newenvironment{TccLongTable}[2]{%
+  \begingroup
+  \renewcommand{\TccTableCurrentFonte}{#2}%
+  \TccTableStyle
+  \begin{longtable}{#1}%
+}{%
+  \end{longtable}%
+  \vspace{-0.35em}%
+  \fonte{\TccTableCurrentFonte}%
+  \endgroup
+}
+
+% ----------------------------------------------------------
+% 3. Listagens de Código (listings + TccListing)
+% Suporte nativo a acentuação UTF-8 em português e lista de listagens.
+% ----------------------------------------------------------
+\renewcommand{\lstlistingname}{Listagem}
+\renewcommand{\lstlistlistingname}{Lista de listagens}
+\newlistof{listoflistings}{lol}{\lstlistlistingname}
+\AtBeginDocument{%
+  \newlistentry[chapter]{lstlisting}{lol}{0}%
+  \renewcommand{\cftlstlistingname}{\lstlistingname\space}%
+  \renewcommand*{\cftlstlistingaftersnum}{\hfill\textendash\hfill}%
+  \cftsetindents{lstlisting}{0em}{2.3em}%
+}
+
+\lstset{
+  numberbychapter=false,
+  basicstyle=\ttfamily\small,
+  frame=single,
+  framerule=0.4pt,
+  backgroundcolor=\color{black!2},
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{green!45!black}\itshape,
+  stringstyle=\color{orange!65!black},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  breakautoindent=false,
+  breakindent=1em,
+  upquote=true,
+  captionpos=t,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  aboveskip=0.8em,
+  belowskip=0.8em,
+  literate={á}{{\'a}}1 {ã}{{\~a}}1 {â}{{\^a}}1 {à}{{\`a}}1
+           {Á}{{\'A}}1 {Â}{{\^A}}1 {Ã}{{\~A}}1
+           {é}{{\'e}}1 {ê}{{\^e}}1 {É}{{\'E}}1 {Ê}{{\^E}}1
+           {í}{{\'\i}}1 {Í}{{\'I}}1
+           {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1 {Ó}{{\'O}}1 {Õ}{{\~O}}1
+           {ú}{{\'u}}1 {Ú}{{\'U}}1
+           {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+}
+
+\lstnewenvironment{TccListing}[3][]{%
+  \lstset{caption={#2}, label={#3}, #1}%
+}{}
+
+% ----------------------------------------------------------
+% 4. Equações (TccEquation)
+% ----------------------------------------------------------
+\newcommand{\TccEquationStyle}{%
+  \setlength{\abovedisplayskip}{10pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{10pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{6pt plus 2pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\jot}{6pt}%
+}
+\newenvironment{TccEquation}[1]{%
+  \begingroup\TccEquationStyle\begin{equation}\label{#1}%
+}{%
+  \end{equation}\endgroup\ignorespacesafterend
+}

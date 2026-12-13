@@ -1,0 +1,75 @@
+% ==========================================================
+% CADERNO DE ATAS DE REUNIÃO E DEVOLUTIVAS (4-reunioes)
+% Compilar via: ./compile.sh --reunioes  (gera out/reunioes.pdf)
+% Os dados do trabalho são lidos automaticamente de dados.tex.
+% ==========================================================
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage[colorlinks=true, linkcolor=black, urlcolor=blue!60!black]{hyperref}
+
+\usepackage{pacotes/ufcimg-reunioes}
+
+% Shim leve para ler dados.tex sem precisar da classe abntex2
+\makeatletter
+\newif\ifmodotccum
+\newif\ifversaofinal
+\newif\ifincluiataum
+\newcommand{\usarModoTCCum}{\modotccumtrue}
+\newcommand{\usarModoTCCdois}{\modotccumfalse}
+\newcommand{\usarVersaoBanca}{\versaofinalfalse}
+\newcommand{\usarVersaoFinal}{\versaofinaltrue}
+\newcommand{\incluirAtaTCCum}{\incluiataumtrue}
+
+\newcommand{\@titulo}{}\newcommand{\titulo}[1]{\renewcommand{\@titulo}{#1}}\newcommand{\imprimirtitulo}{\@titulo}
+\newcommand{\@autor}{}\newcommand{\autor}[1]{\renewcommand{\@autor}{#1}}\newcommand{\imprimirautor}{\@autor}
+\newcommand{\@local}{}\newcommand{\local}[1]{\renewcommand{\@local}{#1}}\newcommand{\imprimirlocal}{\@local}
+\newcommand{\@data}{}\newcommand{\data}[1]{\renewcommand{\@data}{#1}}\newcommand{\imprimirdata}{\@data}
+\newcommand{\@orientador}{}\newcommand{\orientador}[1]{\renewcommand{\@orientador}{#1}}\newcommand{\imprimirorientador}{\@orientador}
+\newcommand{\@coorientador}{}\newcommand{\coorientador}[1]{\renewcommand{\@coorientador}{#1}}
+\newcommand{\instituicao}[1]{}
+\newcommand{\tipotrabalho}[1]{}
+\newcommand{\preambulo}[1]{}
+
+\newcommand{\@bancaum}{}\newcommand{\@bancauminst}{}
+\newcommand{\@bancadois}{}\newcommand{\@bancadoisinst}{}
+\newcommand{\bancaum}[2]{\renewcommand{\@bancaum}{#1}\renewcommand{\@bancauminst}{#2}}
+\newcommand{\bancadois}[2]{\renewcommand{\@bancadois}{#1}\renewcommand{\@bancadoisinst}{#2}}
+\newcommand{\avaliadorum}[2]{\bancaum{#1}{#2}}
+\newcommand{\avaliadordois}[2]{\bancadois{#1}{#2}}
+\newcommand{\@coordenador}{}\newcommand{\coordenador}[1]{\renewcommand{\@coordenador}{#1}}
+\newcommand{\@dataata}{}\newcommand{\dataata}[1]{\renewcommand{\@dataata}{#1}}
+\newcommand{\@localdataata}{}\newcommand{\localdataata}[1]{\renewcommand{\@localdataata}{#1}}
+\newcommand{\@resultadoata}{}\newcommand{\resultadoata}[1]{\renewcommand{\@resultadoata}{#1}}
+\makeatother
+
+\input{dados}
+
+\renewcommand{\contentsname}{Histórico de Reuniões}
+
+\begin{document}
+
+\begin{center}
+  {\small\textbf{UNIVERSIDADE FEDERAL DE CIÊNCIA E INOVAÇÃO DE MINAS GERAIS -- CAMPUS TIMÓTEO}}\\[0.3cm]
+  {\Large\textbf{Caderno de Atas de Orientação e Devolutivas}}\\[0.4cm]
+  {\large\imprimirtitulo}\\[0.2cm]
+  {\normalsize \textbf{Discente:} \imprimirautor \quad|\quad \textbf{Orientador(a):} \imprimirorientador}
+\end{center}
+
+\vspace{0.4cm}
+\tableofcontents
+
+% ----------------------------------------------------------
+% Adicione abaixo cada nova ata em ordem cronológica
+% (copie 4-reunioes/modelo-ata-reuniao.tex para AAAA-MM-DD-tema.tex)
+% ----------------------------------------------------------
+\input{4-reunioes/2026-12-13-alinhamento-inicial}
+
+\end{document}

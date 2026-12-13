@@ -1,0 +1,156 @@
+%%
+%% Customizações do abnTeX2 para o CEFET-MG Campus Timóteo (v2)
+%% Baseado no modelo original de Leonardo Lacerda Alves (2015/08/26)
+%% Atualizado com correções e melhorias consolidadas dos TCCs do campus.
+%%
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3
+%% of this license or (at your option) any later version.
+%%
+
+\ProvidesPackage{abntex2-ufcimg-timoteo}[2026/12/13 Customizacao abnTeX2 UFCIMG Campus Timoteo v2]
+
+% ----------------------------------------------------------
+% Capa
+% ----------------------------------------------------------
+\renewcommand{\imprimircapa}{%
+  \begin{capa}%
+    \center
+    \ABNTEXchapterfont\large\textbf{UNIVERSIDADE FEDERAL DE CI\^{E}NCIA E INOVA\c{C}\~{A}O DE MINAS GERAIS\\CAMPUS TIM\'{O}TEO}
+
+    \vspace*{1cm}
+
+    {\ABNTEXchapterfont\large\imprimirautor}
+
+    \vfill
+    \ABNTEXchapterfont\bfseries\Large\expandafter\MakeUppercase\expandafter{\textbf{\imprimirtitulo}}
+    \vfill
+
+    {\large\imprimirlocal}
+
+    {\large\imprimirdata}
+
+    \vspace*{1cm}
+  \end{capa}
+}
+
+% ----------------------------------------------------------
+% Folha de rosto
+% ----------------------------------------------------------
+\makeatletter
+
+\renewcommand{\folhaderostocontent}{
+\begin{center}
+{\ABNTEXchapterfont\large\textbf{\imprimirautor}}
+
+\vspace*{\fill}\vspace*{\fill}
+\vspace*{\fill}\vspace*{\fill}
+
+\begin{center}
+\ABNTEXchapterfont\bfseries\Large\expandafter\MakeUppercase\expandafter{\imprimirtitulo}
+\end{center}
+
+\abntex@ifnotempty{\imprimirpreambulo}{%
+  \hspace{.45\textwidth}
+  \begin{minipage}{.5\textwidth}
+  \SingleSpacing
+  \imprimirpreambulo
+  \newline\newline
+  \imprimirorientadorRotulo~\imprimirorientador
+  \abntex@ifnotempty{\imprimircoorientador}{%
+  {\newline\imprimircoorientadorRotulo~\imprimircoorientador}%
+  }%
+  \end{minipage}%
+  \vspace*{\fill}
+}%
+
+\vspace*{\fill}
+
+{\large\imprimirlocal}
+
+\par
+
+{\large\imprimirdata}
+\vspace*{1cm}
+\end{center}
+}
+
+\makeatother
+
+% ----------------------------------------------------------
+% Modos e estágios configuráveis pelo aluno (em dados.tex)
+% ----------------------------------------------------------
+\newif\ifmodotccum
+\modotccumfalse % padrão: TCC 2
+
+\newif\ifversaofinal
+\versaofinalfalse % padrão: versão para banca / escrita
+
+\newif\ifincluiataum
+\incluiataumfalse % padrão: ata TCC1 avulsa (não embutida na monografia)
+
+\newcommand{\usarModoTCCum}{\modotccumtrue\versaofinalfalse}
+\newcommand{\usarModoTCCdois}{\modotccumfalse\versaofinalfalse}
+\newcommand{\usarModoFinal}{\modotccumfalse\versaofinaltrue}
+\newcommand{\usarVersaoBanca}{\versaofinalfalse}
+\newcommand{\usarVersaoFinal}{\usarModoFinal}
+\newcommand{\incluirAtaTCCum}{\incluiataumtrue}
+
+% ----------------------------------------------------------
+% Banca examinadora, coordenação e dados da Ata de TCC 1
+% ----------------------------------------------------------
+\makeatletter
+\newcommand{\cefetifnotempty}[2]{%
+  \begingroup
+    \protected@edef\@cefet@tmp{#1}%
+    \ifx\@cefet@tmp\@empty
+      \endgroup
+    \else
+      \endgroup #2%
+    \fi
+}
+\makeatother
+
+\makeatletter
+\newcommand{\@bancaum}{}
+\newcommand{\@bancauminst}{}
+\newcommand{\@bancadois}{}
+\newcommand{\@bancadoisinst}{}
+\newcommand{\bancaum}[2]{\renewcommand{\@bancaum}{#1}\renewcommand{\@bancauminst}{#2}}
+\newcommand{\bancadois}[2]{\renewcommand{\@bancadois}{#1}\renewcommand{\@bancadoisinst}{#2}}
+% Aliases de compatibilidade
+\newcommand{\avaliadorum}[2]{\bancaum{#1}{#2}}
+\newcommand{\avaliadordois}[2]{\bancadois{#1}{#2}}
+\newcommand{\imprimirbancaum}{\@bancaum}
+\newcommand{\imprimirbancauminst}{\@bancauminst}
+\newcommand{\imprimirbancadois}{\@bancadois}
+\newcommand{\imprimirbancadoisinst}{\@bancadoisinst}
+
+\newcommand{\@coordenador}{}
+\newcommand{\coordenador}[1]{\renewcommand{\@coordenador}{#1}}
+\newcommand{\imprimircoordenador}{\@coordenador}
+
+\newcommand{\@dataata}{01 de dezembro de 2026, às 14h00}
+\newcommand{\@localdataata}{Timóteo-MG, 01 de dezembro de 2026.}
+\newcommand{\@resultadoata}{pela APROVAÇÃO}
+\newcommand{\dataata}[1]{\renewcommand{\@dataata}{#1}}
+\newcommand{\localdataata}[1]{\renewcommand{\@localdataata}{#1}}
+\newcommand{\resultadoata}[1]{\renewcommand{\@resultadoata}{#1}}
+\newcommand{\imprimirdataata}{\@dataata}
+\newcommand{\imprimirlocaldataata}{\@localdataata}
+\newcommand{\imprimirresultadoata}{\@resultadoata}
+\makeatother
+
+% ----------------------------------------------------------
+% Macros auxiliares de revisão (orientador / rascunho)
+% Em \usarVersaoFinal, comentários são ocultados automaticamente.
+% ----------------------------------------------------------
+\RequirePackage{xcolor}
+\newcommand{\notaorientador}[1]{%
+  \ifversaofinal\else
+    \par\noindent\textcolor{red}{\textbf{[Comentário do Orientador: #1]}}\par
+  \fi
+}
+\newcommand{\atencao}[1]{%
+  \ifversaofinal #1\else \textcolor{red}{#1}\fi
+}

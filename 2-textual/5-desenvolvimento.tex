@@ -1,0 +1,37 @@
+% ==========================================================
+% CAPÍTULO 5 — DESENVOLVIMENTO
+% ==========================================================
+
+Apresente a arquitetura da solução, decisões de projeto, modelagem de dados e detalhes relevantes da implementação.
+
+\section{Arquitetura da Solução}
+
+A Figura~\ref{fig:arquitetura-exemplo} exemplifica o uso do ambiente \texttt{TccFigure} com fonte padronizada pela ABNT. Para imagens externas salvas em \texttt{figuras/}, basta utilizar \verb|\includegraphics[width=0.8\linewidth]{nome-arquivo.png}|.
+
+\begin{TccFigure}[htbp]{Diagrama ilustrativo de arquitetura em camadas}{fig:arquitetura-exemplo}{Fonte: O autor (2026).}
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    box/.style={draw, rounded corners=2pt, minimum width=6.5cm, minimum height=0.8cm, align=center, fill=black!3}
+]
+    \node[box] (ui) {Camada de Apresentação (Interface / API)};
+    \node[box, below of=ui] (core) {Camada de Negócio / Processamento};
+    \node[box, below of=core] (data) {Camada de Persistência de Dados};
+    \draw[->, thick] (ui) -- (core);
+    \draw[->, thick] (core) -- (data);
+\end{tikzpicture}
+\end{TccFigure}
+
+\section{Implementação}
+
+Para trechos de código-fonte com suporte completo a acentuação em português e inclusão automática na Lista de Listagens, utilize o ambiente \texttt{TccListing}, como na Listagem~\ref{lst:exemplo-python}.
+
+\begin{TccListing}[language=Python]{Exemplo de função de avaliação em Python}{lst:exemplo-python}
+def calcular_f1(precisao: float, revocacao: float) -> float:
+    """Calcula a métrica F1 a partir de precisão e revocação."""
+    if precisao + revocacao == 0:
+        return 0.0
+    return 2 * (precisao * revocacao) / (precisao + revocacao)
+\end{TccListing}
+
+% Exemplo de uso de comentário do orientador durante a escrita:
+% \notaorientador{Detalhar melhor a escolha do protocolo de comunicação nesta seção.}

@@ -1,0 +1,46 @@
+% ==========================================================
+% FICHA CATALOGRÁFICA (apenas em \usarModoFinal)
+% ==========================================================
+% Após a defesa, solicite à biblioteca da UFCIMG Campus Timóteo o PDF
+% oficial da ficha catalográfica e salve-o como:
+%   1-pre-textual/ficha-catalografica.pdf
+% Quando esse arquivo existir, ele será incluído automaticamente.
+% Enquanto o PDF oficial não existir, exibe o modelo padrão abaixo.
+
+\ifversaofinal
+  \IfFileExists{1-pre-textual/ficha-catalografica.pdf}{%
+    \includepdf{1-pre-textual/ficha-catalografica.pdf}%
+  }{%
+    \begin{fichacatalografica}
+      \vspace*{\fill}
+      \begin{center}
+        \fbox{%
+          \begin{minipage}[c]{12.8cm}
+            \vspace{0.3cm}
+            \small
+            \begin{tabular}{@{}p{1.3cm}p{11.0cm}@{}}
+              & Sobrenome, Nome do(a) Estudante \\[0.2em]
+              X000x & \hspace{0.5cm}\imprimirtitulo~/~\imprimirautor. -- \imprimirdata. \\[0.4em]
+              & \hspace{0.5cm}\pageref{LastPage} f. : il.\par
+                \hspace{0.5cm}\imprimirorientadorRotulo~\imprimirorientador
+                \cefetifnotempty{\imprimircoorientador}{%
+                  \par\hspace{0.5cm}\imprimircoorientadorRotulo~\imprimircoorientador
+                }\par
+                \hspace{0.5cm}\imprimirtipotrabalho~--~Universidade Federal de Ciência e Inovação de Minas Gerais. Engenharia de Computação, Departamento de Computação e Construção Civil, \imprimirlocal, \imprimirdata. \\[0.4em]
+              & \hspace{0.5cm}Bibliografia.\par
+                \hspace{0.5cm}1. Palavra-chave 1. 2. Palavra-chave 2. 3. Engenharia de Computação. I. Orientador(a). II. Título. \\[0.6em]
+              & \hfill CDU: 004 \hspace{0.4cm}
+            \end{tabular}
+            \vspace{0.2cm}
+          \end{minipage}%
+        }
+
+        \vspace{0.3cm}
+        {\small
+          Ficha elaborada pela Biblioteca - \textit{campus} Timóteo - UFCIMG\\
+          (Substituir pelo PDF oficial emitido pela biblioteca antes da entrega final)
+        }
+      \end{center}
+    \end{fichacatalografica}
+  }%
+\fi

@@ -1,0 +1,37 @@
+# Arquivos temporários e auxiliares do LaTeX
+*.aux
+*.bbl
+*.blg
+*.brf
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.lol
+*.out
+*.toc
+*.synctex.gz
+*.synctex(busy)
+*.bcf
+*.run.xml
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+*.dvi
+*.ps
+_minted*/
+
+# Pasta de saída do compile.sh
+out/
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
