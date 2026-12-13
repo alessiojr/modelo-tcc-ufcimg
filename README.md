@@ -36,14 +36,28 @@ modelo-tcc-ufcimg/
 
 ## Modos do Trabalho (em `dados.tex`)
 
-O aluno configura o documento escolhendo um único comando no topo de `dados.tex`:
+O aluno configura o documento escolhendo um único comando no topo de `dados.tex`. Como o projeto começa no **TCC 1** e evolui no mesmo repositório até a **Versão Final**, a tabela abaixo resume exatamente o que muda em cada estágio:
 
-- `\usarModoTCCum` — **TCC 1 (Proposta)**: ajusta o preâmbulo para proposta de pesquisa, inclui o capítulo `2-textual/cronograma.tex` e omite Ficha Catalográfica, Folha de Aprovação e os capítulos finais (`5-desenvolvimento`, `6-resultados`, `7-conclusao`).
-- `\usarModoTCCdois` — **TCC 2 (Versão para Banca)**: monografia completa com todos os capítulos, mantendo visíveis as notas de revisão (`\notaorientador{...}` e `\atencao{...}`), sem Ficha Catalográfica e sem Folha de Aprovação.
-- `\usarModoFinal` — **Versão Final (Pós-defesa / Biblioteca)**: monografia completa com **Ficha Catalográfica** (`1-pre-textual/ficha-catalografica.pdf`) e **Folha de Aprovação** (`1-pre-textual/folha-aprovacao.pdf` ou modelo editável), ocultando automaticamente todas as notas de revisão (`\notaorientador` e `\atencao` em vermelho).
-- **Ata de Defesa de TCC 1:**
-  - Avulsa (para impressão/assinatura): execute `./compile.sh --ata-tcc1` ou `make ata-tcc1` (gera `out/ata-tcc1.pdf` usando os dados de `dados.tex`).
-  - Embutida na proposta: descomente `\incluirAtaTCCum` em `dados.tex`.
+| Elemento / Comportamento | `\usarModoTCCum` (TCC 1 — Proposta) | `\usarModoTCCdois` (TCC 2 — Banca) | `\usarModoFinal` (Versão Final) |
+| :--- | :---: | :---: | :---: |
+| **Preâmbulo institucional** | Proposta de TCC I | Monografia de TCC | Monografia de TCC |
+| **Capítulos 1 a 4** (Introdução a Metodologia) | Sim | Sim | Sim |
+| **Capítulo Cronograma** (`2-textual/cronograma.tex`) | Sim | Não | Não |
+| **Capítulos 5 a 7** (Desenvolvimento, Resultados, Conclusão) | Não | Sim | Sim |
+| **Dedicatória, Agradecimentos e Epígrafe** | Não | Sim | Sim |
+| **Termo de Uso de IA** (`1-pre-textual/termo-ia.tex`) | Sim | Sim | Sim |
+| **Apêndices e Anexos** | Sim | Sim | Sim |
+| **Notas de revisão** (`\notaorientador`, `\atencao`) | Visíveis | Visíveis | **Ocultas** |
+| **Folha de Aprovação** | Não | Não | **Sim** (PDF ou editável) |
+| **Ficha Catalográfica** | Não | Não | **Sim** (PDF ou modelo) |
+| **Ata de Defesa de TCC 1** | Avulsa (`--ata-tcc1`) ou `\incluirAtaTCCum` | — | — |
+
+### Fluxo recomendado do TCC 1 até a Versão Final
+
+1. **Início (TCC 1):** deixe `\usarModoTCCum` ativo em `dados.tex`. Foque nos Capítulos 1 a 4 (`QP`, `O1`–`O4`, referencial, trabalhos relacionados, metodologia) e no **Cronograma** para o próximo semestre.
+2. **Defesa de TCC 1 (Ata):** gere a ata avulsa com `./compile.sh --ata-tcc1` (ou `make ata-tcc1` → `out/ata-tcc1.pdf`), que lê automaticamente os dados de `dados.tex` (incluindo `\coordenador` e `\bancaum`). Se desejar embutir a ata ou seu PDF assinado na própria proposta, descomente `\incluirAtaTCCum` em `dados.tex`.
+3. **Desenvolvimento (TCC 2):** troque apenas para `\usarModoTCCdois` em `dados.tex` e passe a redigir os Capítulos 5 a 7, mantendo o mesmo texto-base, figuras e `referencias.bib`.
+4. **Entrega pós-defesa (Versão Final):** salve `1-pre-textual/folha-aprovacao.pdf` (assinada pela banca) e `1-pre-textual/ficha-catalografica.pdf` (emitida pela biblioteca) e ative `\usarModoFinal` em `dados.tex`. Todas as notas `\notaorientador` e `\atencao` serão ocultadas automaticamente.
 
 - **Atas de Reunião e Devolutivas (`4-reunioes/`):**
   - Estilo dedicado em `pacotes/ufcimg-reunioes.sty` com ambientes `ataReuniao`, `devolutiva`, `proximosPassos` e `\tarefa{Responsável}{Prazo}{Descrição}`.
