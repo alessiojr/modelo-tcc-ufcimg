@@ -1,0 +1,36 @@
+name: Build LaTeX Templates
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar TeX Live (abnTeX2 e pacotes PT-BR)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-publishers \
+            texlive-lang-portuguese \
+            texlive-fonts-recommended \
+            latexmk
+
+      - name: Compilar Monografia, Ata de TCC 1 e Caderno de Reuniões
+        run: |
+          chmod +x compile.sh
+          ./compile.sh
+          ./compile.sh --ata-tcc1
+          ./compile.sh --reunioes
+
+      - name: Verificar ausência de referências indefinidas
+        run: |
+          ! grep -Eq "There were undefined (references|citations)" out/monografia.log
