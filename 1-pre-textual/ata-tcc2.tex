@@ -8,11 +8,13 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[brazilian]{babel}
-\usepackage[a4paper, top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.2cm]{geometry}
+\usepackage[a4paper, top=1.6cm, bottom=1.6cm, left=2.2cm, right=2.0cm]{geometry}
 \usepackage{mathptmx} % Fonte Times-like próxima ao documento oficial
 \usepackage{setspace}
 \usepackage{parskip}
 \usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[left]{lineno}
 \usepackage[table]{xcolor}
 \usepackage[normalem]{ulem}
 
@@ -98,10 +100,16 @@
 \input{dados}
 
 \pagestyle{empty}
+\renewcommand\linenumberfont{\normalfont\small\color{black}}
+\setlength\linenumbersep{0.6cm}
 
 \begin{document}
+\linenumbers
 
 \begin{center}
+  \IfFileExists{figuras/brasao-republica.png}{%
+    \includegraphics[height=1.7cm]{figuras/brasao-republica.png}\\[0.2cm]
+  }{}%
   {\normalsize
   SERVIÇO PÚBLICO FEDERAL\\
   MINISTÉRIO DA EDUCAÇÃO\\
@@ -157,7 +165,7 @@ Observações e Orientações Finais da Banca: \imprimirobservacoesata
 \noindent
 \textbf{Banca Examinadora:}
 
-\vspace{1.6cm}
+\vspace{1.1cm}
 \noindent
 \begin{minipage}[t]{0.44\textwidth}
   \rule{\linewidth}{0.4pt}\\
@@ -171,7 +179,7 @@ Observações e Orientações Finais da Banca: \imprimirobservacoesata
   }
 \end{minipage}
 
-\vspace{1.6cm}
+\vspace{1.1cm}
 \noindent
 \begin{minipage}[t]{0.44\textwidth}
   \cefetifnotempty{\imprimirbancadois}{%
@@ -187,7 +195,7 @@ Observações e Orientações Finais da Banca: \imprimirobservacoesata
   }
 \end{minipage}
 
-\vspace{1.2cm}
+\vspace{0.9cm}
 \noindent
 \textbf{Aluno:}\\
 Matrícula: \imprimirmatricula \quad Assinatura:\rule{7.5cm}{0.4pt}
