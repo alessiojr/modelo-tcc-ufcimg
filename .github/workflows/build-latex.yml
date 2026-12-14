@@ -24,11 +24,12 @@ jobs:
             texlive-fonts-recommended \
             latexmk
 
-      - name: Compilar Monografia, Ata de TCC 1 e Caderno de Reuniões
+      - name: Compilar Monografia, Atas de TCC 1/2 e Caderno de Reuniões
         run: |
           chmod +x compile.sh
           ./compile.sh
           ./compile.sh --ata-tcc1
+          ./compile.sh --ata-tcc2
           ./compile.sh --reunioes
 
       - name: Verificar ausência de referências indefinidas

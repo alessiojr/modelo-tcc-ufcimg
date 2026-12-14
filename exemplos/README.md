@@ -19,3 +19,6 @@ Esta pasta reúne os PDFs de demonstração na ordem em que são construídos ao
 
 6. **`06-exemplo-final.pdf`** — **Versão Final (Pós-defesa / Biblioteca)**  
    Gerada com `\usarModoFinal` em `dados.tex` + `./compile.sh`. Inclui a **Ficha Catalográfica** (`1-pre-textual/ficha-catalografica.pdf` ou modelo padrão) e a **Folha de Aprovação** assinada (`1-pre-textual/folha-aprovacao.pdf`), ocultando automaticamente todas as notas de revisão (`\notaorientador` e `\atencao`).
+
+7. **`07-ata-tcc2.pdf`** — **Ata de Defesa Pública de TCC 2**  
+   Gerada de forma avulsa via `./compile.sh --ata-tcc2` (ou `make ata-tcc2`) a partir de `1-pre-textual/ata-tcc2.tex`, lendo automaticamente título, discente, matrícula, orientador, banca, notas, média final, observações e data de `dados.tex`.

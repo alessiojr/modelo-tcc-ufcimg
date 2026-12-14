@@ -1,0 +1,200 @@
+% ==========================================================
+% ATA DE DEFESA PÚBLICA DE TCC 2 (documento avulso)
+% Compilar via: ./compile.sh --ata-tcc2  (gera out/ata-tcc2.pdf)
+% Os dados são lidos automaticamente de dados.tex.
+% ==========================================================
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage[a4paper, top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.2cm]{geometry}
+\usepackage{mathptmx} % Fonte Times-like próxima ao documento oficial
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage[normalem]{ulem}
+
+\definecolor{ataCinza}{RGB}{192, 192, 192}
+
+\makeatletter
+% Shim leve para ler dados.tex sem precisar da classe abntex2
+\newif\ifmodotccum
+\newif\ifversaofinal
+\newif\ifincluiataum
+\newcommand{\usarModoTCCum}{\modotccumtrue\versaofinalfalse}
+\newcommand{\usarModoTCCdois}{\modotccumfalse\versaofinalfalse}
+\newcommand{\usarModoFinal}{\modotccumfalse\versaofinaltrue}
+\newcommand{\usarVersaoBanca}{\versaofinalfalse}
+\newcommand{\usarVersaoFinal}{\usarModoFinal}
+\newcommand{\incluirAtaTCCum}{\incluiataumtrue}
+
+\newcommand{\cefetifnotempty}[2]{%
+  \begingroup
+    \protected@edef\@cefet@tmp{#1}%
+    \ifx\@cefet@tmp\@empty
+      \endgroup
+    \else
+      \endgroup #2%
+    \fi
+}
+
+\newcommand{\@titulo}{}\newcommand{\titulo}[1]{\renewcommand{\@titulo}{#1}}\newcommand{\imprimirtitulo}{\@titulo}
+\newcommand{\@autor}{}\newcommand{\autor}[1]{\renewcommand{\@autor}{#1}}\newcommand{\imprimirautor}{\@autor}
+\newcommand{\@matricula}{}\newcommand{\matricula}[1]{\renewcommand{\@matricula}{#1}}\newcommand{\imprimirmatricula}{\@matricula}
+\newcommand{\@local}{}\newcommand{\local}[1]{\renewcommand{\@local}{#1}}\newcommand{\imprimirlocal}{\@local}
+\newcommand{\@data}{}\newcommand{\data}[1]{\renewcommand{\@data}{#1}}\newcommand{\imprimirdata}{\@data}
+\newcommand{\@orientador}{}\newcommand{\orientador}[1]{\renewcommand{\@orientador}{#1}}\newcommand{\imprimirorientador}{\@orientador}
+\newcommand{\@coorientador}{}\newcommand{\coorientador}[1]{\renewcommand{\@coorientador}{#1}}
+\newcommand{\instituicao}[1]{}
+\newcommand{\tipotrabalho}[1]{}
+\newcommand{\preambulo}[1]{}
+
+\newcommand{\@bancaum}{}\newcommand{\@bancauminst}{}
+\newcommand{\@bancadois}{}\newcommand{\@bancadoisinst}{}
+\newcommand{\@bancatres}{}\newcommand{\@bancatresinst}{}
+\newcommand{\bancaum}[2]{\renewcommand{\@bancaum}{#1}\renewcommand{\@bancauminst}{#2}}
+\newcommand{\bancadois}[2]{\renewcommand{\@bancadois}{#1}\renewcommand{\@bancadoisinst}{#2}}
+\newcommand{\bancatres}[2]{\renewcommand{\@bancatres}{#1}\renewcommand{\@bancatresinst}{#2}}
+\newcommand{\avaliadorum}[2]{\bancaum{#1}{#2}}
+\newcommand{\avaliadordois}[2]{\bancadois{#1}{#2}}
+\newcommand{\imprimirbancaum}{\@bancaum}
+\newcommand{\imprimirbancadois}{\@bancadois}
+\newcommand{\imprimirbancatres}{\@bancatres}
+
+\newcommand{\@coordenador}{}\newcommand{\coordenador}[1]{\renewcommand{\@coordenador}{#1}}
+\newcommand{\@dataata}{}\newcommand{\dataata}[1]{\renewcommand{\@dataata}{#1}}
+\newcommand{\@localdataata}{}\newcommand{\localdataata}[1]{\renewcommand{\@localdataata}{#1}}
+\newcommand{\@resultadoata}{}\newcommand{\resultadoata}[1]{\renewcommand{\@resultadoata}{#1}}
+
+\newcommand{\@dataatadois}{}\newcommand{\dataatadois}[1]{\renewcommand{\@dataatadois}{#1}}\newcommand{\imprimirdataatadois}{\@dataatadois}
+\newcommand{\@horaatadois}{}\newcommand{\horaatadois}[1]{\renewcommand{\@horaatadois}{#1}}\newcommand{\imprimirhoraatadois}{\@horaatadois}
+\newcommand{\@notaorientador}{--}
+\newcommand{\@notabancaum}{--}
+\newcommand{\@notabancadois}{--}
+\newcommand{\@notabancatres}{--}
+\newcommand{\@mediafinal}{--}
+\newcommand{\@observacoesata}{}
+\newcommand{\notasata}[5]{%
+  \renewcommand{\@notaorientador}{#1}%
+  \renewcommand{\@notabancaum}{#2}%
+  \renewcommand{\@notabancadois}{#3}%
+  \renewcommand{\@notabancatres}{#4}%
+  \renewcommand{\@mediafinal}{#5}%
+}
+\newcommand{\observacoesata}[1]{\renewcommand{\@observacoesata}{#1}}
+\newcommand{\imprimirnotaorientador}{\@notaorientador}
+\newcommand{\imprimirnotabancaum}{\@notabancaum}
+\newcommand{\imprimirnotabancadois}{\@notabancadois}
+\newcommand{\imprimirnotabancatres}{\@notabancatres}
+\newcommand{\imprimirmediafinal}{\@mediafinal}
+\newcommand{\imprimirobservacoesata}{\@observacoesata}
+\newcommand{\imprimirbancatresoutraco}{%
+  \ifx\@bancatres\@empty - \else \@bancatres \fi
+}
+\makeatother
+
+\input{dados}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+  {\normalsize
+  SERVIÇO PÚBLICO FEDERAL\\
+  MINISTÉRIO DA EDUCAÇÃO\\
+  UNIVERSIDADE FEDERAL DE CIÊNCIA E INOVAÇÃO DE MINAS GERAIS\\
+  CAMPUS TIMÓTEO\\
+  Coordenação do Curso de Engenharia de Computação
+  }
+
+  \vspace{0.5cm}
+  {\large
+  ATA DE DEFESA PÚBLICA DE TRABALHO DE CONCLUSÃO DE CURSO DE\\
+  ENGENHARIA DE COMPUTAÇÃO
+  }
+\end{center}
+
+\vspace{0.4cm}
+
+\noindent
+\makeatletter
+No dia \imprimirdataatadois, às \imprimirhoraatadois, a Banca Examinadora, constituída pelos professores abaixo relacionados, reuniu-se para avaliar o Trabalho de Conclusão de Curso (TCC) intitulado: \protected@edef\@ata@tit{\@titulo}\expandafter\uline\expandafter{\@ata@tit}, do(a) aluno(a) \protected@edef\@ata@aut{\@autor}\expandafter\uline\expandafter{\@ata@aut}.
+\makeatother
+
+\vspace{0.2cm}
+
+\noindent
+O presidente da banca (orientador) abriu a sessão dando a conhecer aos presentes as regras da condução das atividades da defesa do TCC. Concluída a apresentação do trabalho pelo aluno, seguiu-se à arguição feita pelos examinadores com a respectiva defesa do candidato. Logo após, a banca se reuniu, sem a presença do candidato e do público, para julgamento e expedição do resultado final. Tal resultado foi comunicado publicamente ao aluno pela banca, e este recebeu as orientações finais. As notas atribuídas pela Banca são as que seguem:
+
+\vspace{0.15cm}
+\noindent
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{|l|X|p{2.2cm}|}
+  \hline
+  \rowcolor{ataCinza}
+  \multicolumn{2}{|c|}{\textbf{Nome}} & \textbf{Notas} \\
+  \hline
+  Orientador: & \imprimirorientador & \imprimirnotaorientador \\
+  \hline
+  Membro 1: & \imprimirbancaum & \imprimirnotabancaum \\
+  \hline
+  Membro 2: & \imprimirbancadois & \imprimirnotabancadois \\
+  \hline
+  Membro 3: & \imprimirbancatresoutraco & \imprimirnotabancatres \\
+  \hline
+  \multicolumn{2}{|r|}{\textbf{Média Final}} & \textbf{\imprimirmediafinal} \\
+  \hline
+\end{tabularx}
+
+\vspace{0.25cm}
+\noindent
+Observações e Orientações Finais da Banca: \imprimirobservacoesata
+
+\vspace{0.5cm}
+\noindent
+\textbf{Banca Examinadora:}
+
+\vspace{1.6cm}
+\noindent
+\begin{minipage}[t]{0.44\textwidth}
+  \rule{\linewidth}{0.4pt}\\
+  \imprimirorientador
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.44\textwidth}
+  \cefetifnotempty{\imprimirbancaum}{%
+    \rule{\linewidth}{0.4pt}\\
+    \imprimirbancaum
+  }
+\end{minipage}
+
+\vspace{1.6cm}
+\noindent
+\begin{minipage}[t]{0.44\textwidth}
+  \cefetifnotempty{\imprimirbancadois}{%
+    \rule{\linewidth}{0.4pt}\\
+    \imprimirbancadois
+  }
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.44\textwidth}
+  \cefetifnotempty{\imprimirbancatres}{%
+    \rule{\linewidth}{0.4pt}\\
+    \imprimirbancatres
+  }
+\end{minipage}
+
+\vspace{1.2cm}
+\noindent
+\textbf{Aluno:}\\
+Matrícula: \imprimirmatricula \quad Assinatura:\rule{7.5cm}{0.4pt}
+
+\vspace{0.6cm}
+\begin{flushright}
+  \imprimirlocal, \imprimirdataatadois.
+\end{flushright}
+
+\end{document}

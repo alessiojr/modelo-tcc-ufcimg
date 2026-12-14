@@ -8,9 +8,10 @@ MAIN="monografia"
 OUT_DIR="out"
 
 usage() {
-  echo "Uso: ./compile.sh [--ata-tcc1 | --reunioes | --clean | --watch]"
+  echo "Uso: ./compile.sh [--ata-tcc1 | --ata-tcc2 | --reunioes | --clean | --watch]"
   echo "  (sem argumentos)  Compila monografia.tex -> out/monografia.pdf"
   echo "  --ata-tcc1        Compila 1-pre-textual/ata-tcc1.tex -> out/ata-tcc1.pdf"
+  echo "  --ata-tcc2        Compila 1-pre-textual/ata-tcc2.tex -> out/ata-tcc2.pdf"
   echo "  --reunioes        Compila 4-reunioes/caderno-reunioes.tex -> out/reunioes.pdf"
   echo "  --watch           Recompila automaticamente ao salvar arquivos"
   echo "  --clean           Remove a pasta out/ e arquivos auxiliares"
@@ -22,6 +23,13 @@ case "${1:-}" in
     echo "[ufcimg-v2] Compilando Ata de TCC 1..."
     pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$OUT_DIR" "1-pre-textual/ata-tcc1.tex" > /dev/null
     echo "[ufcimg-v2] Concluído com sucesso: $OUT_DIR/ata-tcc1.pdf"
+    exit 0
+    ;;
+  --ata-tcc2)
+    mkdir -p "$OUT_DIR"
+    echo "[ufcimg-v2] Compilando Ata de Defesa Pública de TCC 2..."
+    pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$OUT_DIR" "1-pre-textual/ata-tcc2.tex" > /dev/null
+    echo "[ufcimg-v2] Concluído com sucesso: $OUT_DIR/ata-tcc2.pdf"
     exit 0
     ;;
   --reunioes)

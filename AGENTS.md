@@ -40,6 +40,7 @@ Sempre leia `dados.tex` antes de alterar metadados ou estrutura:
 Execute sempre a partir da raiz do projeto:
 - Monografia / Proposta: `./compile.sh` (ou `make`) → `out/monografia.pdf`
 - Ata de Defesa de TCC 1 (avulsa): `./compile.sh --ata-tcc1` (ou `make ata-tcc1`) → `out/ata-tcc1.pdf`
+- Ata de Defesa Pública de TCC 2 (avulsa): `./compile.sh --ata-tcc2` (ou `make ata-tcc2`) → `out/ata-tcc2.pdf`
 - Caderno de Reuniões e Devolutivas: `./compile.sh --reunioes` (ou `make reunioes`) → `out/reunioes.pdf`
 - Limpeza: `./compile.sh --clean` (ou `make clean`)
 

@@ -139,6 +139,44 @@
 \newcommand{\imprimirdataata}{\@dataata}
 \newcommand{\imprimirlocaldataata}{\@localdataata}
 \newcommand{\imprimirresultadoata}{\@resultadoata}
+
+% Dados específicos da Ata de Defesa Pública (TCC 2)
+\newcommand{\@matricula}{0000000000}
+\newcommand{\@bancatres}{}
+\newcommand{\@bancatresinst}{}
+\newcommand{\@dataatadois}{07 de dezembro de 2026}
+\newcommand{\@horaatadois}{18h e 05min.}
+\newcommand{\@notaorientador}{--}
+\newcommand{\@notabancaum}{--}
+\newcommand{\@notabancadois}{--}
+\newcommand{\@notabancatres}{--}
+\newcommand{\@mediafinal}{--}
+\newcommand{\@observacoesata}{Atendimento de sugestões da banca e entrega da versão final até a data limite em calendário.}
+
+\newcommand{\matricula}[1]{\renewcommand{\@matricula}{#1}}
+\newcommand{\bancatres}[2]{\renewcommand{\@bancatres}{#1}\renewcommand{\@bancatresinst}{#2}}
+\newcommand{\dataatadois}[1]{\renewcommand{\@dataatadois}{#1}}
+\newcommand{\horaatadois}[1]{\renewcommand{\@horaatadois}{#1}}
+\newcommand{\notasata}[5]{%
+  \renewcommand{\@notaorientador}{#1}%
+  \renewcommand{\@notabancaum}{#2}%
+  \renewcommand{\@notabancadois}{#3}%
+  \renewcommand{\@notabancatres}{#4}%
+  \renewcommand{\@mediafinal}{#5}%
+}
+\newcommand{\observacoesata}[1]{\renewcommand{\@observacoesata}{#1}}
+
+\newcommand{\imprimirmatricula}{\@matricula}
+\newcommand{\imprimirbancatres}{\@bancatres}
+\newcommand{\imprimirbancatresinst}{\@bancatresinst}
+\newcommand{\imprimirdataatadois}{\@dataatadois}
+\newcommand{\imprimirhoraatadois}{\@horaatadois}
+\newcommand{\imprimirnotaorientador}{\@notaorientador}
+\newcommand{\imprimirnotabancaum}{\@notabancaum}
+\newcommand{\imprimirnotabancadois}{\@notabancadois}
+\newcommand{\imprimirnotabancatres}{\@notabancatres}
+\newcommand{\imprimirmediafinal}{\@mediafinal}
+\newcommand{\imprimirobservacoesata}{\@observacoesata}
 \makeatother
 
 % ----------------------------------------------------------
